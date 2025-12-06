@@ -1,0 +1,46 @@
+{
+  "manifest_version": 2,
+  "name": "Phish Blocker",
+  "version": "1.0",
+  "description": "A Firefox extension that uses heuristics to detect and block potential phishing attempts",
+  "permissions": [
+    "webRequest",
+    "webRequestBlocking",
+    "storage",
+    "tabs",
+    "activeTab",
+    "<all_urls>"
+  ],
+  "background": {
+    "type": "module",
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["tlsh.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    "block.html",
+    "block.js",
+    "popup.html",
+    "tlsh.js",
+    "logs.html",
+    "hash.json"
+  ]
+}

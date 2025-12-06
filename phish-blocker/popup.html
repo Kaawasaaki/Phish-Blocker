@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phish Blocker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            width: 300px;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+        .status {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-radius: 5px;
+            background-color: #f0f0f0;
+        }
+        .active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .blocked-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .blocked-item {
+            padding: 8px;
+            margin: 5px 0;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+        .reasons {
+            color: #dc3545;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h2>Phish Blocker</h2>
+    <div class="status active">
+        Extension is active and protecting you
+    </div>
+    <h3>Recently Blocked Attempts</h3>
+    <div id="blockedList" class="blocked-list">
+        <!-- Blocked attempts will be populated here -->
+    </div>
+    <button id="download">Download Logs</button>
+    <script type="module">
+        document.getElementById('download').addEventListener('click', () => {
+          alert('button clicked');
+          window.open(browser.runtime.getURL('logs.html'), '_blank');
+        });
+    </script>
+
+    <script src="popup.js"></script>
+</body>
+</html> 
